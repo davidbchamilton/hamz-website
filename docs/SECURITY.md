@@ -3,7 +3,7 @@
 ## Next.js ImageResponse Advisory
 
 For GHSA-vcvr-r3jv-pc5j, Next.js 16.3.6 is the first patched 16.x release.
-The project uses the 16.3.8 patch line with the resolved version recorded in
+The project uses the 16.4.x line with the resolved version recorded in
 `package-lock.json`. Deploy the updated lockfile and rebuild on Hostinger.
 
 The application currently does not use `next/og` or `ImageResponse`. If dynamic
@@ -23,6 +23,18 @@ when deploying, reinstall dependencies, and rebuild on Hostinger.
 Advisories:
 - https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m
 - https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f
+
+## flatted Parsing Denial of Service
+
+ESLint introduces `flatted` through `file-entry-cache` and `flat-cache` as a
+development dependency. The npm override requires `^3.5.0` to address the
+reported residual recursion in the JSON reviver walk in versions through
+3.4.4, along with the null-reference parsing issue fixed in 3.5.0.
+Deploy the updated `package.json` and `package-lock.json` together, reinstall
+dependencies, and rebuild on Hostinger.
+
+Related advisory:
+https://github.com/WebReflection/flatted/security/advisories/GHSA-2pmx-fqfh-7m9p
 
 ## Application Requirements
 
