@@ -48,6 +48,17 @@ dependencies, and rebuild on Hostinger.
 
 Advisory: https://github.com/advisories/GHSA-qhr7-859c-m2p7
 
+## Zod Validation Resource Consumption
+
+`eslint-plugin-react-hooks` introduces Zod as a development dependency through
+`eslint-config-next`. The npm override requires `^4.6.6` to address
+GHSA-mrhx-c7xc-m3w5, which affects validation of oversized collections in
+earlier releases. `zod-validation-error` shares the patched Zod installation.
+Deploy the updated `package.json` and `package-lock.json` together, reinstall
+dependencies, and rebuild on Hostinger.
+
+Advisory: https://github.com/advisories/GHSA-mrhx-c7xc-m3w5
+
 ## Application Requirements
 
 Future implementation must follow these requirements:
