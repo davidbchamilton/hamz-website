@@ -12,6 +12,18 @@ untrusted values into SVG content, attributes, or styles.
 
 Advisory: https://github.com/vercel/next.js/security/advisories/GHSA-vcvr-r3jv-pc5j
 
+## cross-spawn Windows Command Injection
+
+ESLint introduces `cross-spawn` as a development dependency. The npm override
+requires `^7.1.1`, and `package-lock.json` records the resolved patched version.
+Version 7.1.0 fixes GHSA-ghv9-86vm-4v8m; 7.1.1 also fixes the related command
+detection bypass in GHSA-w3gc-668g-rf8f. Keep the override and lockfile together
+when deploying, reinstall dependencies, and rebuild on Hostinger.
+
+Advisories:
+- https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m
+- https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f
+
 ## Application Requirements
 
 Future implementation must follow these requirements:
