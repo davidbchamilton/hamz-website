@@ -70,6 +70,18 @@ dependencies, and rebuild on Hostinger.
 
 Advisory: https://github.com/advisories/GHSA-68fv-2mgg-jv7q
 
+## minimatch Version and Compatibility
+
+The npm override pins the TypeScript ESLint tooling's `minimatch@10` dependency
+to `11.0.10`, which supports the project's Node.js 22 runtime.
+ESLint and its React, accessibility, and import plugins still require the
+legacy 3.x callable API. Their separate 3.x installation is retained because
+minimatch 11 uses named exports; a global override would break those consumers.
+Upgrade those parent packages to compatible releases before removing the
+legacy copy. Keep the override and lockfile together when deploying.
+
+Release: https://github.com/isaacs/minimatch/releases/tag/v11.0.10
+
 ## Application Requirements
 
 Future implementation must follow these requirements:
