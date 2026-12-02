@@ -36,6 +36,18 @@ dependencies, and rebuild on Hostinger.
 Related advisory:
 https://github.com/WebReflection/flatted/security/advisories/GHSA-2pmx-fqfh-7m9p
 
+## brace-expansion Nested Brace Denial of Service
+
+ESLint and TypeScript ESLint introduce `brace-expansion` through `minimatch`
+as development dependencies. Version-scoped npm overrides require `^1.1.20`
+and `^5.0.11`, the patched releases for the installed major versions, to
+address GHSA-qhr7-859c-m2p7 (CVE-2026-102278). These releases cap nesting
+depth so deeply nested brace groups cannot exhaust the native stack.
+Keep both overrides and the lockfile together when deploying, reinstall
+dependencies, and rebuild on Hostinger.
+
+Advisory: https://github.com/advisories/GHSA-qhr7-859c-m2p7
+
 ## Application Requirements
 
 Future implementation must follow these requirements:
