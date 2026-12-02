@@ -59,6 +59,17 @@ dependencies, and rebuild on Hostinger.
 
 Advisory: https://github.com/advisories/GHSA-mrhx-c7xc-m3w5
 
+## source-map-js Indexed Source Map Denial of Service
+
+PostCSS introduces `source-map-js` through both the project's direct PostCSS
+dependency and Next.js. The npm override requires `^1.2.2` to address
+GHSA-68fv-2mgg-jv7q (CVE-2026-93749), which allows excessive synchronous
+work from malicious indexed source-map section line offsets.
+Deploy the updated `package.json` and `package-lock.json` together, reinstall
+dependencies, and rebuild on Hostinger.
+
+Advisory: https://github.com/advisories/GHSA-68fv-2mgg-jv7q
+
 ## Application Requirements
 
 Future implementation must follow these requirements:
